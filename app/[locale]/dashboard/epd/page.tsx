@@ -2,9 +2,7 @@
 
 import { useTranslations } from "next-intl"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Sidebar } from "@/components/sidebar"
-import { ModeToggle } from "@/components/mode-toggle"
-import { LanguageSwitcher } from '@/components/language-switcher'
+
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -77,25 +75,25 @@ interface PaginatedResponse {
   results: IbuData[]
 }
 
-const mockProducts: Product[] = [
-  {
-    id: "123456789",
-    name: "Product name 01",
-    industry: "Industry Solutions",
-    country: "Spain",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
-    verificationYear: "2024"
-  },
-  {
-    id: "123456789",
-    name: "Product name 02",
-    industry: "Industry Solutions",
-    country: "Spain",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
-    verificationYear: "2024"
-  },
-  // Add more mock products as needed
-];
+// const mockProducts: Product[] = [
+//   {
+//     id: "123456789",
+//     name: "Product name 01",
+//     industry: "Industry Solutions",
+//     country: "Spain",
+//     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
+//     verificationYear: "2024"
+//   },
+//   {
+//     id: "123456789",
+//     name: "Product name 02",
+//     industry: "Industry Solutions",
+//     country: "Spain",
+//     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
+//     verificationYear: "2024"
+//   },
+//   // Add more mock products as needed
+// ];
 
 const PAGE_SIZE = 9;
 
@@ -156,7 +154,7 @@ export default function EPDPage() {
   // Fetch industry solutions and classifications
   const fetchFilterOptions = async () => {
     try {
-      const url = buildApiUrl('/api/ibudata');
+      const url = buildApiUrl('/api/ibudata-full');
       console.log('Fetching filter options from:', url);
       
       const response = await fetch(url, {
@@ -320,7 +318,7 @@ export default function EPDPage() {
       queryParams.append('page', currentPage.toString());
       queryParams.append('page_size', PAGE_SIZE.toString());
 
-      const url = buildApiUrl(`/api/ibudata/?${queryParams}`);
+      const url = buildApiUrl(`/api/ibudata-full/?${queryParams}`);
       console.log('Fetching IBU data from:', url);
       console.log('With filters:', {
         search: searchQuery,
